@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151e">
+<meta name="description" content="Ôn từ vựng tiếng Nhật bằng trắc nghiệm và nối cặp tính giờ.">
+<title>Sổ tay của mình · Từ vựng Dojo</title>
+<link rel="stylesheet" href="./style.css?v=10">
+<script defer src="./collections.js?v=3"></script>
+<script defer src="./notebook.js?v=4"></script>
+<script defer src="./app.js?v=13"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap top-inner">
+    <div class="brand"><span class="seal" lang="ja" aria-hidden="true">ど</span><span>Từ vựng <b>Dojo</b></span></div>
+    <div class="library-count"><span class="dot"></span><span id="header-count"></span> mục từ</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">TIẾNG NHẬT <span> / </span> MINNA NO NIHONGO · BÀI 1–25</div>
+      <h1>Từ vựng <em>Minna N5</em></h1>
+      <p>Chọn nghĩa đúng hoặc nối cặp Nhật–Việt để phá kỷ lục của bạn.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><i></i><span lang="ja">ことば</span><small>ひらがな · カタカナ</small></div>
+  </div>
+  <details class="lex"><summary>Tra từ trong phạm vi đang chọn</summary><label for="lookup">Tìm theo tiếng Nhật, romaji hoặc nghĩa Việt</label><input type="search" id="lookup"><p id="found" aria-live="polite"></p><div><table><thead><tr><th>STT</th><th>Kanji</th><th>Hiragana</th><th>Romaji</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody id="entries"></tbody></table></div></details>
+  <p><a style="color:inherit" href="./mondai/">Ôn Mondai · 68 tình huống nghe và đáp lời</a></p>
+  <nav class="modes" aria-label="Chế độ luyện tập">
+    <button type="button" id="quiz-tab" aria-pressed="true"><span class="mode-icon" aria-hidden="true">✓</span> Trắc nghiệm</button>
+    <button type="button" id="match-tab" aria-pressed="false"><span class="mode-icon match-icon" aria-hidden="true">∞</span> Nối từ tính giờ</button>
+  </nav>
+  <div class="layout">
+    <aside class="panel mistakes" aria-labelledby="mistake-title">
+      <h2 id="mistake-title">Từ hay sai</h2>
+      <p id="mistake-empty">Từ bạn trả lời sai trong trắc nghiệm sẽ hiện ở đây.</p>
+      <ol id="mistake-list" hidden></ol>
+    </aside>
+    <section class="panel exercise" id="exercise" aria-label="Bài luyện"></section>
+    <aside class="sidebar">
+      <section class="panel settings" id="settings" aria-label="Cài đặt bài luyện">
+        <h2>Cài đặt</h2>
+        <label for="scope">Phạm vi từ vựng</label>
+        <select id="scope"><option value="all">Ôn chung</option><option value="minna">Minna · tất cả 25 bài</option><option value="1">Minna · Bài 1</option><option value="2">Minna · Bài 2</option><option value="3">Minna · Bài 3</option><option value="4">Minna · Bài 4</option><option value="5">Minna · Bài 5</option><option value="6">Minna · Bài 6</option><option value="7">Minna · Bài 7</option><option value="8">Minna · Bài 8</option><option value="9">Minna · Bài 9</option><option value="10">Minna · Bài 10</option><option value="11">Minna · Bài 11</option><option value="12">Minna · Bài 12</option><option value="13">Minna · Bài 13</option><option value="14">Minna · Bài 14</option><option value="15">Minna · Bài 15</option><option value="16">Minna · Bài 16</option><option value="17">Minna · Bài 17</option><option value="18">Minna · Bài 18</option><option value="19">Minna · Bài 19</option><option value="20">Minna · Bài 20</option><option value="21">Minna · Bài 21</option><option value="22">Minna · Bài 22</option><option value="23">Minna · Bài 23</option><option value="24">Minna · Bài 24</option><option value="25">Minna · Bài 25</option><option value="history">Các bộ từng học</option><option value="notebook">Sổ tay ban đầu</option><option value="calendar">Thứ và ngày trong tháng</option><option value="verbs">Bộ động từ Dojo</option><option value="k8">Kanji · Bài 8</option><option value="k9">Kanji · Bài 9</option><option value="k10">Kanji · Bài 10</option></select>
+        <div id="quiz-options">
+          <label class="audio-setting"><input id="auto-speak" type="checkbox" checked> Tự động phát âm</label>
+          <label for="direction">Chiều câu hỏi</label>
+          <select id="direction"><option value="ja">Nhật → Việt</option><option value="vi">Việt → Nhật</option><option value="mix">Xáo trộn hai chiều</option></select>
+          <label for="length">Số câu</label>
+          <select id="length"><option>10</option><option selected>20</option><option>30</option><option value="all">Toàn bộ phạm vi</option></select>
+        </div>
+        <div id="match-options" hidden>
+          <label for="duration">Thời gian mỗi lượt</label>
+          <select id="duration"><option value="30">30 giây</option><option value="60" selected>60 giây</option><option value="90">90 giây</option></select>
+        </div>
+        <button type="button" id="restart" class="secondary">Tạo đề mới</button>
+      </section>
+      <section class="panel side-note" id="side-note"></section>
+    </aside>
+  </div>
+  <footer><span>かな · Hiragana và Katakana</span><a href="https://kosei.vn/tu-vung-minna-no-nihongo--bai-1">Danh mục bài học · Kosei</a></footer>
+</main>
+</body>
+</html>

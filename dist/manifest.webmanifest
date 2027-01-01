@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "KOTOBA · Từ vựng Dojo",
+  "short_name": "KOTOBA",
+  "lang": "vi",
+  "description": "Học tiếng Nhật với trắc nghiệm, nối từ và Mondai.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10151e",
+  "theme_color": "#10151e",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

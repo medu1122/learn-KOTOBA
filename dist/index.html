@@ -2,11 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10151e">
 <meta name="description" content="Ôn từ vựng tiếng Nhật bằng trắc nghiệm và nối cặp tính giờ.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KOTOBA">
+<script defer src="./pwa.js"></script>
 <title>Sổ tay của mình · Từ vựng Dojo</title>
-<link rel="stylesheet" href="./style.css?v=10">
+<link rel="stylesheet" href="./style.css?v=12">
 <script defer src="./collections.js?v=3"></script>
 <script defer src="./notebook.js?v=4"></script>
 <script defer src="./app.js?v=13"></script>
@@ -27,8 +33,10 @@
     </div>
     <div class="hero-art" aria-hidden="true"><i></i><span lang="ja">ことば</span><small>ひらがな · カタカナ</small></div>
   </div>
+  <div class="utility-links">
   <details class="lex"><summary>Tra từ trong phạm vi đang chọn</summary><label for="lookup">Tìm theo tiếng Nhật, romaji hoặc nghĩa Việt</label><input type="search" id="lookup"><p id="found" aria-live="polite"></p><div><table><thead><tr><th>STT</th><th>Kanji</th><th>Hiragana</th><th>Romaji</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody id="entries"></tbody></table></div></details>
-  <p><a style="color:inherit" href="./mondai/">Ôn Mondai · 68 tình huống nghe và đáp lời</a></p>
+  <p class="mondai-link"><a style="color:inherit" href="./mondai/">Ôn Mondai · 68 tình huống nghe và đáp lời</a></p>
+  </div>
   <nav class="modes" aria-label="Chế độ luyện tập">
     <button type="button" id="quiz-tab" aria-pressed="true"><span class="mode-icon" aria-hidden="true">✓</span> Trắc nghiệm</button>
     <button type="button" id="match-tab" aria-pressed="false"><span class="mode-icon match-icon" aria-hidden="true">∞</span> Nối từ tính giờ</button>

@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '../..');
+const read = name => fs.readFileSync(path.join(root, 'dist', name), 'utf8');
+const out = name => path.join(root, 'ios/KOTOBA/Resources', name);
+const vocabulary = vm.runInNewContext(read('collections.js') + '\n' + read('notebook.js') + '\nJSON.stringify(vocabulary.map(w=>({id:w.id,kana:w.kana,ja:w.ja,kanji:w.kanji,romaji:w.romaji,vi:w.vi,group:w.group??"term",sources:[...w.sources],lessons:[...w.lessons],notebook:!!w.notebook})))');
+const mondai = vm.runInNewContext(read('mondai/data.js') + '\nJSON.stringify({entries:source.split("\\n").map(row=>{ const [id,title,...lines]=row.split("|");return {id:Number(id),title,lines,page:[11,22,30,41,53,64,68].findIndex(end=>Number(id)<=end)+1} }),headings,tips,notes})');
+const words = JSON.parse(vocabulary); const m = JSON.parse(mondai);
+if(words.length!==1498 || m.entries.length!==68 || words.some(w=>!w.kana||!w.vi||w.id===undefined))throw Error('Unexpected dataset');
+if(new Set(words.map(w=>w.id)).size!==words.length)throw Error('Duplicate ID');
+fs.writeFileSync(out('vocabulary.json'),vocabulary+'\n');
+fs.writeFileSync(out('mondai.json'),mondai+'\n');
+console.log(`${words.length} vocabulary · ${m.entries.length} Mondai`);

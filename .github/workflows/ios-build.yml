@@ -1,0 +1,23 @@
+name: iOS build (unsigned simulator)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate bundled data
+        run: |
+          node ios/scripts/export-data.cjs
+          git diff --exit-code ios/KOTOBA/Resources
+      - name: Build iOS simulator
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/KOTOBA.xcodeproj -scheme KOTOBA -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
